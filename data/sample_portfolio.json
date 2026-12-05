@@ -1,0 +1,109 @@
+{
+  "valuation_date": "2026-06-15",
+  "curve": {
+    "curve_id": "IN_SOVEREIGN_GSEC",
+    "interpolation": "LOG_LINEAR_DF",
+    "par_quotes": [
+      [0.5, 0.0620],
+      [1.0, 0.0640],
+      [2.0, 0.0665],
+      [3.0, 0.0685],
+      [5.0, 0.0710],
+      [7.0, 0.0725],
+      [10.0, 0.0740],
+      [15.0, 0.0752],
+      [20.0, 0.0760]
+    ]
+  },
+  "bonds": [
+    {
+      "bond_id": "GSEC-7.18-2033",
+      "instrument_kind": "FIXED_BULLET",
+      "issue_date": "2023-08-14",
+      "maturity_date": "2033-08-14",
+      "coupon_rate": "0.0718",
+      "notional": "100",
+      "frequency": 2,
+      "day_count": "30E/360",
+      "calendar": "IN_MUMBAI",
+      "settlement_days": 1,
+      "ex_dividend_days": 0,
+      "credit_spread_bps": "0"
+    },
+    {
+      "bond_id": "CORP-AAA-FRN-2030",
+      "instrument_kind": "FLOATING_RATE",
+      "issue_date": "2025-03-31",
+      "maturity_date": "2030-03-31",
+      "coupon_rate": "0.0650",
+      "notional": "1000",
+      "frequency": 4,
+      "day_count": "ACT/365F",
+      "calendar": "IN_MUMBAI",
+      "accrual_bdc": "MODIFIED_FOLLOWING",
+      "payment_bdc": "MODIFIED_FOLLOWING",
+      "settlement_days": 1,
+      "credit_spread_bps": "65",
+      "floating_spec": {
+        "index_name": "MIBOR_OIS",
+        "spread_bps": "110",
+        "floor_rate": "0.0500",
+        "cap_rate": "0.1050",
+        "fixing_lag_days": 2
+      }
+    },
+    {
+      "bond_id": "INFRA-AMORT-2032",
+      "instrument_kind": "AMORTIZING",
+      "issue_date": "2024-06-30",
+      "maturity_date": "2032-06-30",
+      "coupon_rate": "0.0825",
+      "notional": "100",
+      "frequency": 2,
+      "day_count": "ACT/ACT_ICMA",
+      "calendar": "IN_MUMBAI",
+      "uniform_amortizing_periods": 6,
+      "credit_spread_bps": "95"
+    },
+    {
+      "bond_id": "CORP-CALLABLE-2034",
+      "instrument_kind": "CALLABLE",
+      "issue_date": "2024-06-15",
+      "maturity_date": "2034-06-15",
+      "coupon_rate": "0.0890",
+      "notional": "100",
+      "frequency": 2,
+      "day_count": "30/360_US",
+      "calendar": "US_FED",
+      "credit_spread_bps": "110",
+      "call_schedule": [
+        {"exercise_date": "2029-06-15", "strike_per_100": "100.50"},
+        {"exercise_date": "2031-06-15", "strike_per_100": "100.00"}
+      ]
+    },
+    {
+      "bond_id": "ZCB-STRIP-2031",
+      "instrument_kind": "ZERO_COUPON",
+      "issue_date": "2024-01-15",
+      "maturity_date": "2031-01-15",
+      "coupon_rate": "0",
+      "notional": "100",
+      "frequency": 0,
+      "day_count": "ACT/365F",
+      "calendar": "IN_MUMBAI",
+      "credit_spread_bps": "25"
+    }
+  ],
+  "primary_issuance_auction": {
+    "target_bond_id": "GSEC-7.18-2033",
+    "target_issue_size": "500000000",
+    "auction_type": "UNIFORM",
+    "bids": [
+      {"bidder_id": "INST-LIFE-01", "quantity": "150000000", "limit_yield": "0.0705"},
+      {"bidder_id": "INST-MF-02", "quantity": "200000000", "limit_yield": "0.0715"},
+      {"bidder_id": "INST-BANK-03", "quantity": "250000000", "limit_yield": "0.0725"},
+      {"bidder_id": "INST-PENSION-04", "quantity": "180000000", "limit_yield": "0.0735"},
+      {"bidder_id": "HEDGE-05", "quantity": "120000000", "limit_yield": "0.0750"}
+    ]
+  }
+}
